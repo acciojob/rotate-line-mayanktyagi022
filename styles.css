@@ -1,4 +1,4 @@
-/*  your css code here. If applicable */
+/* Center the line and make it rotate around its center */
 #line {
   width: 200px;
   height: 2px;
@@ -6,6 +6,8 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  transform-origin: center;
+  /* ensure rotation occurs around center of the element */
+  transform-origin: center center;
+  /* initial transform includes translate to center the element */
   transform: translate(-50%, -50%) rotate(0deg);
 }

@@ -1,8 +1,19 @@
-//your JS code here. If required.
-let line = document.getElementById("line");
-let angle = 0;
+// Wait for DOM ready so element exists
+document.addEventListener("DOMContentLoaded", function () {
+  const line = document.getElementById("line");
 
-setInterval(() => {
-  angle += 2;
-  line.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
-}, 20);
+  if (!line) {
+    // Defensive: if element is missing, log and stop
+    console.error("Element with id 'line' not found.");
+    return;
+  }
+
+  let angle = 0;
+
+  // Increase by 2 degrees every 20ms as requested
+  setInterval(() => {
+    angle = (angle + 2) % 360; // keep angle bounded, helps with very large numbers
+    // Keep translate part so the element remains centered
+    line.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
+  }, 20);
+});
